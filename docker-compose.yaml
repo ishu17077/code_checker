@@ -1,0 +1,7 @@
+services:
+  code_checker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    
