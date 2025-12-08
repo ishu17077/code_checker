@@ -4,4 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: always
-    
+
+    image: code_checker
+    container_name: code_checker
+    ports:
+      - 3000:3000
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.3"

@@ -130,11 +130,16 @@ func postAutoFix(c fiber.Ctx) error {
 	}
 	actualCode := string(codeBytes)
 	langEnu := language.LanguageParser(langStr)
-
+	var correctedCode string
+	if langEnu == language.Python {
+		correctedCode = applyPyFixes(actualCode)
+	} else {
+		correctedCode = applyCCppJavaFixes(actualCode)
+	}
 	return c.Status(http.StatusOK).JSON(fiber.Map{
 		"language":       langStr,
-		"code":           actualCode,
-		"corrected-code": applyFixes(codeStr, langEnu),
+		"code":           codeStr,
+		"corrected-code": correctedCode,
 	})
 }
 
@@ -193,13 +198,13 @@ func JavaCodeSteps(code string) (string, error) {
 	var filePath = fmt.Sprintf("%s/%s", fullDirPath, "Solution.java")
 	var className = "Solution"
 	defer cleanUp(fullDirPath)
-	if err := saveFile(filePath, dirPath, code); err != nil {
+	if err := saveFile(filePath, fullDirPath, code); err != nil {
 		return "", err
 	}
 	if err := compileJavaCode(filePath, fullDirPath); err != nil {
 		return "", err
 	}
-	return runJavaCode(dirPath, className)
+	return runJavaCode(fullDirPath, className)
 }
 
 func PythonCodeSteps(code string) (string, error) {
@@ -207,7 +212,7 @@ func PythonCodeSteps(code string) (string, error) {
 	var fullDirPath = fmt.Sprintf("%s/%s", dirPath, randomStr)
 	var filePath = fmt.Sprintf("%s/%s", fullDirPath, "main.py")
 	defer cleanUp(fullDirPath)
-	if err := saveFile(filePath, dirPath, code); err != nil {
+	if err := saveFile(filePath, fullDirPath, code); err != nil {
 		return "", err
 	}
 	return executePyCode(filePath)
@@ -277,12 +282,12 @@ func executeBinary(binaryFilePath string) (string, error) {
 }
 
 func saveFile(filePath string, dirPath string, code string) error {
-	//! You know it i know it
-	if err := os.MkdirAll(dirPath, 0755); err != nil {
+	err := os.MkdirAll(dirPath, 0755)
+	if err != nil {
 		return fmt.Errorf("Cannot create new directory: %w", err)
 	}
 
-	err := os.WriteFile(filePath, []byte(code), 0755)
+	err = os.WriteFile(filePath, []byte(code), 0755)
 	if err != nil {
 		return fmt.Errorf("Cannot save file: %w", err)
 	}
@@ -319,7 +324,7 @@ func cleanUp(path string) {
 	}(path)
 }
 
-func applyFixes(rawCode string, lang language.Language) string {
+func applyCCppJavaFixes(rawCode string) string {
 
 	spaceRegex := regexp.MustCompile(`[ \t]+`)
 
@@ -342,37 +347,77 @@ func applyFixes(rawCode string, lang language.Language) string {
 			return s[:len(s)-1] + " ("
 		})
 
-		//Language specific
-
-		if lang == language.Python {
-
-			formattedLines = append(formattedLines, cleanedLine)
-		} else {
-			if strings.HasPrefix(cleanedLine, "}") {
-				indentLevel--
-				if indentLevel < 0 {
-					indentLevel = 0
-				}
-			}
-
-			if shouldAddSemicolon(cleanedLine) {
-				cleanedLine += ";"
-			}
-
-			currentIndent := strings.Repeat(indentString, indentLevel)
-			formattedLines = append(formattedLines, currentIndent+cleanedLine)
-
-			openBraces := strings.Count(cleanedLine, "{")
-			closeBraces := strings.Count(cleanedLine, "}")
-			indentLevel += (openBraces - closeBraces)
-			if strings.HasPrefix(cleanedLine, "}") {
+		if strings.HasPrefix(cleanedLine, "}") {
+			indentLevel--
+			if indentLevel < 0 {
+				indentLevel = 0
 			}
 		}
+
+		if shouldAddSemicolon(cleanedLine) {
+			cleanedLine += ";"
+		}
+
+		currentIndent := strings.Repeat(indentString, indentLevel)
+		formattedLines = append(formattedLines, currentIndent+cleanedLine)
+
+		openBraces := strings.Count(cleanedLine, "{")
+		closeBraces := strings.Count(cleanedLine, "}")
+		indentLevel += (openBraces - closeBraces)
+		if strings.HasPrefix(cleanedLine, "}") {
+		}
+
 	}
 
-	return strings.Join(formattedLines, "\n")
+	return base64.StdEncoding.EncodeToString([]byte(strings.Join(formattedLines, "\n")))
 }
 
+func applyPyFixes(rawCode string) string {
+
+	//? Remove extra spaces and fix brackets
+	spaceRegex := regexp.MustCompile(`[ \t]+`)
+	bracketRegex := regexp.MustCompile(`(if|for|while|switch|catch)\(`)
+
+	lines := strings.Split(rawCode, "\n")
+	var formattedLines []string
+	indentLevel := 0
+	const indentString = "    "
+
+	for _, line := range lines {
+		trimmedLine := strings.TrimSpace(line)
+
+		if trimmedLine == "" {
+			formattedLines = append(formattedLines, "")
+			continue
+		}
+
+		cleanedLine := spaceRegex.ReplaceAllString(trimmedLine, " ")
+		cleanedLine = bracketRegex.ReplaceAllStringFunc(cleanedLine, func(s string) string {
+			return s[:len(s)-1] + " ("
+		})
+
+		if strings.HasPrefix(cleanedLine, "else:") ||
+			strings.HasPrefix(cleanedLine, "elif ") ||
+			strings.HasPrefix(cleanedLine, "except") ||
+			strings.HasPrefix(cleanedLine, "finally:") {
+			indentLevel--
+			if indentLevel < 0 {
+				indentLevel = 0
+			}
+		}
+
+		// Apply Indent
+		currentIndent := strings.Repeat(indentString, indentLevel)
+		formattedLines = append(formattedLines, currentIndent+cleanedLine)
+		codePart := strings.Split(cleanedLine, "#")[0]
+		if strings.HasSuffix(strings.TrimSpace(codePart), ":") {
+			indentLevel++
+		}
+
+	}
+	//? Safety last /n addition at last
+	return base64.StdEncoding.EncodeToString([]byte(strings.Join(formattedLines, "\n")))
+}
 func shouldAddSemicolon(line string) bool {
 
 	if strings.HasPrefix(line, "#") || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "/*") {
