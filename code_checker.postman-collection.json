@@ -17,7 +17,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"language\": \"C\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CmludCBtYWluKCkgewogICAgaW50IHJlczsKICAgIHNjYW5mKCIlZCIsICZyZXMpOwogICAgaWYgKHJlcyAlIDIgPT0gMCkgewogICAgICAgIHByaW50ZigiWWVzXG5ZZXMiKTsKICAgIH0gZWxzZSB7CiAgICAgICAgcHJpbnRmKCJOb1xuTm8iKTsKICAgIH0KfQ==\"\n}",
+							"raw": "{\n    \"language\": \"C\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CgppbnQgbWFpbigpIHsKICAgIGludCByZW0gPSAzOwogICAgaWYgKHJlbSAvIDMgPT0gMSkgewogICAgICAgIHByaW50ZigiWWVzIik7CiAgICB9IGVsc2UgewogICAgICAgIHByaW50ZigiTm8iKTsKICAgIH0KfQ==\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -86,6 +86,54 @@
 							],
 							"cookie": [],
 							"body": "{\n    \"error\": \"\",\n    \"result\": \"Yes\\nYes\",\n    \"success\": true\n}"
+						},
+						{
+							"name": "C code run",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"language\": \"C\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CgppbnQgbWFpbigpIHsKICAgIGludCByZW0gPSAzOwogICAgaWYgKHJlbSAvIDMgPT0gMSkgewogICAgICAgIHByaW50ZigiWWVzIik7CiAgICB9IGVsc2UgewogICAgICAgIHByaW50ZigiTm8iKTsKICAgIH0KfQ==\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "127.0.0.1:3000/run",
+									"host": [
+										"127",
+										"0",
+										"0",
+										"1"
+									],
+									"port": "3000",
+									"path": [
+										"run"
+									]
+								}
+							},
+							"status": "Accepted",
+							"code": 202,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 08 Dec 2025 14:36:42 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "42"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"\",\n    \"result\": \"Yes\",\n    \"success\": true\n}"
 						}
 					]
 				},
@@ -96,7 +144,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{  \"language\": \"C\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CmludCBtYWluKCkgewogICAgaW50IHJlczsKICAgIHNjYW5mKCIlZCIsICZyZXMpOwogICAgaWYgKHJlcyAlIDIgPT0gMCkgewogICAgICAgIHByaW50ZigiWWVzXG5ZZXMiKTsKICAgIH0gZWxzZSB7CiAgICAgICAgcHJpbnRmKCJOb1xuTm8iKTsKICAgIH0KfQ==\"\n}",
+							"raw": "{  \"language\": \"Cpp\",\n    \"code\": \"I2luY2x1ZGUgPGlvc3RyZWFtPgp1c2luZyBuYW1lc3BhY2Ugc3RkOwppbnQgbWFpbigpIHsKICAgIGludCByZXMgPSA1MDsKICAgIGlmIChyZXMgJSAyID09IDApIHsKICAgICAgICBjb3V0IDw8ICJZZXMiOwogICAgfSBlbHNlIHsKICAgICAgICBjb3V0IDw8ICJObyI7CiAgICB9CiAgICByZXR1cm4gMDsKfQo=\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -175,7 +223,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"language\": \"Python\",\n    \"code\": \"aWYoNSAlIDIpID09IDA6CiAgICBwcmludCgnWWVzJykKZWxzZToKICAgIHByaW50KCdObycpCg==\"\n}",
+							"raw": "{\n    \"language\": \"Python\",\n    \"code\": \"aWYgKDUgJSAyKSA9PSAwOgogICAgcHJpbnQoJ1llZXMnKQplbHNlOgogICAgcHJpbnQoJ05vJyk=\" //Base64 encode program\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -249,7 +297,12 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"language\": \"Python\",\n    \"code\": \"aWYoNSAlIDIpID09IDA6CiAgICBwcmludCgnWWVzJykKZWxzZToKICAgIHByaW50KCdObycpCg==\"\n}"
+							"raw": "{\n    \"language\": \"Java\",\n    \"code\": \"cHVibGljIGNsYXNzIFNvbHV0aW9uIHsKICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBtYWluKFN0cmluZ1tdIGFyZ3MpIHsKICAgICAgICBpbnQgcmFuZG9tID0gMjM7CiAgICAgICAgaWYgKHJhbmRvbSAlIDMgPT0gMCkgewogICAgICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oIlllc3NzcyIpOwogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiTm8iKTsKICAgICAgICB9CiAgICB9Cn0=\" //Java slow execution due to jvm overhead\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						},
 						"url": {
 							"raw": "127.0.0.1:3000/run",
@@ -323,7 +376,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"language\": \"C\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CmludCBtYWluKCkgewogICAgaW50IHJlczsKICAgIHNjYW5mKCIlZCIsICZyZXMpOwogICAgaWYgKHJlcyAlIDIgPT0gMCkgewogICAgICAgIHByaW50ZigiWWVzXG5ZZXMiKTsKICAgIH0gZWxzZSB7CiAgICAgICAgcHJpbnRmKCJOb1xuTm8iKTsKICAgIH0KfQ==\"\n}",
+							"raw": "{\n    \"language\": \"C\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CgppbnQgbWFpbigpIHsKICAgIGludCByZW0gPSAzOwogICAgaWYgKHJlbSAvIDMgPT0gMSkgewogICAgICAgIHByaW50ZigiWWVzIik7CiAgICB9IGVsc2UgewogICAgICAgIHByaW50ZigiTm8iKQogICAgfQp9\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -331,7 +384,7 @@
 							}
 						},
 						"url": {
-							"raw": "127.0.0.1:3000/run",
+							"raw": "127.0.0.1:3000/autofix",
 							"host": [
 								"127",
 								"0",
@@ -340,7 +393,7 @@
 							],
 							"port": "3000",
 							"path": [
-								"run"
+								"autofix"
 							]
 						}
 					},
@@ -375,7 +428,7 @@
 							},
 							"status": "OK",
 							"code": 200,
-							"_postman_previewlanguage": "",
+							"_postman_previewlanguage": null,
 							"header": [
 								{
 									"key": "Date",
@@ -402,7 +455,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{  \"language\": \"C\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CmludCBtYWluKCkgewogICAgaW50IHJlczsKICAgIHNjYW5mKCIlZCIsICZyZXMpOwogICAgaWYgKHJlcyAlIDIgPT0gMCkgewogICAgICAgIHByaW50ZigiWWVzXG5ZZXMiKQogICAgfSBlbHNlIHsKICAgICAgICBwcmludGYoIk5vXG5ObyIpCiAgICB9Cn0=\"\n}",
+							"raw": "{  \"language\": \"Cpp\",\n    \"code\": \"I2luY2x1ZGUgPHN0ZGlvLmg+CgppbnQgbWFpbigpIHsKICAgIGludCByZW0gPSAzOwogICAgaWYg\nKHJlbSAvIDMgPT0gMSkgewogICAgICAgIHByaW50ZigiWWVzIik7CiAgICB9IGVsc2UgewogICAg\nICAgIHByaW50ZigiTm8iKTsKICAgIH0KfQ==\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -410,7 +463,7 @@
 							}
 						},
 						"url": {
-							"raw": "127.0.0.1:3000/run",
+							"raw": "127.0.0.1:3000/autofix",
 							"host": [
 								"127",
 								"0",
@@ -419,7 +472,7 @@
 							],
 							"port": "3000",
 							"path": [
-								"run"
+								"autofix"
 							]
 						}
 					},
@@ -454,7 +507,7 @@
 							},
 							"status": "OK",
 							"code": 200,
-							"_postman_previewlanguage": "",
+							"_postman_previewlanguage": null,
 							"header": [
 								{
 									"key": "Date",
@@ -481,7 +534,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"language\": \"Python\",\n    \"code\": \"aWYoNSAlIDIpID09IDA6CiAgICBwcmludCgnWWVzJykKZWxzZToKcHJpbnQoJ05vJykK\"\n}",
+							"raw": "{\n    \"language\": \"Python\",\n    \"code\": \"aWYgKDUgJSAyKSA9PSAwOgogICAgcHJpbnQoJ1llZXMnKQplbHNlOgpwcmludCgnTm8nKQ==\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -489,7 +542,7 @@
 							}
 						},
 						"url": {
-							"raw": "127.0.0.1:3000/run",
+							"raw": "127.0.0.1:3000/autofix",
 							"host": [
 								"127",
 								"0",
@@ -498,7 +551,7 @@
 							],
 							"port": "3000",
 							"path": [
-								"run"
+								"autofix"
 							]
 						}
 					},
@@ -533,7 +586,7 @@
 							},
 							"status": "OK",
 							"code": 200,
-							"_postman_previewlanguage": "",
+							"_postman_previewlanguage": null,
 							"header": [
 								{
 									"key": "Date",
@@ -560,7 +613,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"language\": \"Python\",\n    \"code\": \"cHVibGljIGNsYXNzIFNvbHV0aW9uIHsKICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBtYWluKFN0cmluZ1tdIGFyZ3MpIHsKICAgICAgICBpbnQgeCA9IDU7CiAgICAgICAgaWYgKHggJSAyID09IDApIHsKICAgICAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKCJZZXMiKTsKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oIk5vIik7CiAgICAgICAgfQogICAgfQp9\"\n}",
+							"raw": "{\n    \"language\": \"Java\",\n    \"code\": \"cHVibGljIGNsYXNzIFNvbHV0aW9uIHsKICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBtYWluKFN0cmluZ1tdIGFyZ3MpIHsKICAgICAgICBpbnQgcmFuZG9tID0gMjM7CiAgICAgICAgaWYgKHJhbmRvbSAlIDMgPT0gMCkgewogICAgICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oIlllc3NzcyIpOwogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiTm8iKQogICAgICAgIH0KICAgIH0KfQ==\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -607,7 +660,7 @@
 							},
 							"status": "OK",
 							"code": 200,
-							"_postman_previewlanguage": "",
+							"_postman_previewlanguage": null,
 							"header": [
 								{
 									"key": "Date",
@@ -639,7 +692,12 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"query\": \"Python c\"\n}"
+							"raw": "{\n    \"query\": \"Java\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						},
 						"url": {
 							"raw": "127.0.0.1:3000/help",
